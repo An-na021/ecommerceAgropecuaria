@@ -96,8 +96,13 @@ const Header = () => {
               <div className="profile">
                 <motion.img
                   whileTap={{ scale: 1.2 }}
-                  src={currentUser ? currentUser.photoURL : userIcon}
-                  alt="user"
+                  src={currentUser?.photoURL || userIcon}
+                  alt={currentUser?.displayName ? `Perfil de ${currentUser.displayName}` : "Perfil do usuário"}
+                  onError={(event) => {
+                    if (event.currentTarget.getAttribute("src") !== userIcon) {
+                      event.currentTarget.src = userIcon
+                    }
+                  }}
                   onClick={toggleProfileActions}
                 />
 

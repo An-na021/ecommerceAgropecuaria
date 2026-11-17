@@ -4,12 +4,12 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA3Jqn5m9fpmO6aJqdrIdU_J6toaRkQLqQ",
-  authDomain: "eshop-eccomerce.firebaseapp.com",
-  projectId: "eshop-eccomerce",
-  storageBucket: "eshop-eccomerce.appspot.com",
-  messagingSenderId: "666084696905",
-  appId: "1:666084696905:web:d5e2da6244540730aaf098",
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);

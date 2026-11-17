@@ -1,4 +1,4 @@
-﻿# Agropecuária Centenário
+# Agropecuária Centenário
 
 Site de catálogo de produtos agropecuários, com detalhes dos produtos, carrinho, cadastro e login.
 
@@ -14,16 +14,6 @@ npm start
 ```
 
 Acesse `http://localhost:3000`.
-
-## Configurar o Firebase
-
-Para utilizar cadastro e login, configure seu projeto Firebase em `src/firebase.config.js` e habilite:
-
-- Authentication com e-mail e senha.
-- Cloud Firestore para os dados dos usuários.
-- Storage para as fotos de perfil.
-
-Configure as regras de acesso do Firestore e do Storage para permitir as operações dos usuários autenticados.
 
 ## Comandos
 
