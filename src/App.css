@@ -85,3 +85,4 @@ p { line-height: 1.8; }
 .text-link { font-weight: 600; font-size: .85rem; display: inline-flex; align-items: center; gap: 10px; }
 .catalog-note { font-size: .75rem; margin-top: 26px; color: #6b7164; }
 .contact-logo { max-width: 470px; display: block; margin: auto; }
+.buy_btn:disabled, .add-cart:disabled { opacity: .5; cursor: not-allowed; }

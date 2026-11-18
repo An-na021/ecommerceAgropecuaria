@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect } from "react";
 
 import { Container, Row, Col } from "reactstrap";
 import { Link, useParams } from "react-router-dom";
-import products, { categoryLabel } from "../assets/data/products";
+import { categoryLabel } from "../assets/data/products";
+import useCatalog from "../custom-hooks/useCatalog";
 import Helmet from "../components/Helmet/Helmet";
 import CommonSection from "../components/UI/CommonSection";
 import { motion } from "framer-motion";
@@ -13,6 +14,7 @@ import { cartActions } from "../redux/slices/cartSlice";
 import { toast } from "react-toastify";
 
 const ProductDetails = () => {
+  const { products, loading, error, isDemo } = useCatalog();
   const [tab, setTab] = useState("desc")
   const reviewUser = useRef("")
   const reviewMsg = useRef("")
@@ -23,6 +25,8 @@ const ProductDetails = () => {
   const product = products.find(item => item.id === id)
 
   useEffect(() => { window.scrollTo(0, 0); }, [id]);
+  if (loading) return <Container className="py-5"><p role="status">Carregando produto…</p></Container>;
+  if (error && !isDemo) return <Container className="py-5"><p role="alert">{error}</p></Container>;
   if (!product) return <Helmet title="Produto não encontrado"><CommonSection title="Produto não encontrado" /><Container className="py-5"><Link to="/products">Voltar ao catálogo</Link></Container></Helmet>;
 
   const { imgUrl, productName, price, avgRating, reviews, description, shortDesc, category } = product;
@@ -47,6 +51,7 @@ const ProductDetails = () => {
 
 
   const addToCart = () => {
+    if (product.available === false) return;
     dispatch(cartActions.addItem({
       id,
       imgUrl,
@@ -96,12 +101,13 @@ const ProductDetails = () => {
                   <span className="product_price">{price.toLocaleString('pt-BR', {style:'currency',currency:'BRL'})}</span>
                   <span>Categoria: {categoryLabel(category)}</span>
                 </div>
-                <p className="mt-3">{shortDesc}</p><p className="catalog-note">Imagem ilustrativa e preço de demonstração. Confirme a disponibilidade com a loja.</p>
+                <p className="mt-3">{shortDesc}</p><p className="catalog-note">{isDemo ? "Imagem ilustrativa e preço de demonstração. Confirme a disponibilidade com a loja." : product.available === false ? "Produto indisponível no momento." : "Produto disponível. Consulte a loja para combinar seu pedido."}</p>
 
                 <motion.button
                   whileTap={{ scale: 1.2 }}
                   className="buy_btn"
-                  onClick={addToCart}>Adicionar ao Carrinho</motion.button>
+                  disabled={product.available === false}
+                  onClick={addToCart}>{product.available === false ? "Indisponível" : "Adicionar ao Carrinho"}</motion.button>
               </div>
             </Col>
           </Row>

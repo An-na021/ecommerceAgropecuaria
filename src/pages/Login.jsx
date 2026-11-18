@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col, Form, FormGroup } from "reactstrap";
 import Helmet from "../components/Helmet/Helmet";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase.config";
 import { toast } from "react-toastify";
@@ -13,20 +13,18 @@ const Login = () => {
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  const [params] = useSearchParams()
 
   const signIn = async (e) => {
     e.preventDefault()
     setLoading(true)
 
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password)
+      await signInWithEmailAndPassword(auth, email, password)
 
-      const user = userCredential.user
-
-      console.log(user)
       setLoading(false)
       toast.success("Logado com sucesso!")
-      navigate("/checkout")
+      navigate(params.get("redirect") === "/admin" ? "/admin" : "/checkout")
 
     } catch (error) {
       setLoading(false)

@@ -1,132 +1,91 @@
-import React, { useRef, useEffect } from "react";
-
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Container } from "reactstrap";
+import { useSelector } from "react-redux";
+import { signOut } from "firebase/auth";
+import { toast } from "react-toastify";
+import useAuth from "../../custom-hooks/useAuth";
+import useAdmin from "../../custom-hooks/useAdmin";
+import { auth } from "../../firebase.config";
+import userIcon from "../../assets/images/user-icon.png";
 import "./header.css";
 
-import { motion } from "framer-motion";
+const links = [
+  { label: "Rações", category: "petshop" },
+  { label: "Jardinagem", category: "jardinagem" },
+  { label: "Ferramentas", category: "equipamentos" },
+  { label: "Saúde animal", category: "veterinaria" },
+  { label: "Nossa loja", path: "/shops" },
+];
 
-
-import userIcon from "../../assets/images/user-icon.png";
-
-import { Container, Row } from "reactstrap";
-import { useSelector } from "react-redux";
-import useAuth from "../../custom-hooks/useAuth";
-import { signOut } from "firebase/auth";
-import { auth } from "../../firebase.config";
-import { toast } from "react-toastify";
-
-const nav_links = [
-  {
-    path: "home",
-    display: "Início"
-  },
-  {
-    path: "about",
-    display: "Sobre"
-  },
-  {
-    path: "products",
-    display: "Produtos"
-  },
-  {
-    path: "cart",
-    display: "Carrinho"
-  },
-]
-
-const Header = () => {
-  const headerRef = useRef(null);
-  const totalQuantity = useSelector(state => state.cart.totalQuantity)
-  const profileActionRef = useRef(null)
-
-  const menuRef = useRef(null);
-  const navigate = useNavigate();
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const profileRef = useRef(null);
+  const totalQuantity = useSelector(state => state.cart.totalQuantity);
   const { currentUser } = useAuth();
-
-  const logout = () => {
-    signOut(auth).then(() => {
-      toast.success("Desconectado")
-      navigate("/home")
-    }).catch(err => {
-      toast.error(err.message)
-    })
-  }
+  const { isAdmin } = useAdmin();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const activeCategory = new URLSearchParams(location.search).get("categoria");
 
   useEffect(() => {
-    const onScroll = () => headerRef.current?.classList.toggle("sticky_header", window.scrollY > 80);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    setMenuOpen(false);
+    setProfileOpen(false);
+    setSearch(new URLSearchParams(location.search).get("busca") || "");
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const close = event => {
+      if (event.type === "keydown" && event.key === "Escape") { setMenuOpen(false); setProfileOpen(false); }
+      if (event.type === "pointerdown" && !profileRef.current?.contains(event.target)) setProfileOpen(false);
+    };
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", close);
+    return () => { document.removeEventListener("keydown", close); document.removeEventListener("pointerdown", close); };
   }, []);
 
-  const menuToggle = () => menuRef.current.classList.toggle("active_menu")
+  const logout = async () => {
+    try { await signOut(auth); setProfileOpen(false); toast.success("Desconectado"); navigate("/home"); }
+    catch (error) { toast.error("Não foi possível sair. Tente novamente."); }
+  };
+  const submitSearch = event => {
+    event.preventDefault();
+    navigate(search.trim() ? `/products?busca=${encodeURIComponent(search.trim())}` : "/products");
+    setMenuOpen(false);
+  };
 
-  const navigateToCart = () => {
-    navigate("/cart")
-  }
-
-  const toggleProfileActions = () => profileActionRef.current.classList.toggle("show_profileActions")
-
-  return (
-    <header className="header" ref={headerRef}>
-      <Container>
-        <Row>
-          <div className="nav_wrapper">
-            <Link to="/home" className="logo" aria-label="Agropecuária Centenário — início">
-              <img src="/agro/logo-agro-centenario.png" alt="Agro Centenário" />
-            </Link>
-
-            <div className="navigation" ref={menuRef} onClick={menuToggle}>
-              <ul className="menu">
-                {nav_links.map((item, index) => (
-                  <li className="nav_item" key={index}>
-                    <NavLink to={item.path} className={(navClass) =>
-                      navClass.isActive ? "nav_active" : ""}>{item.display}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="nav_icons">
-              <button type="button" className="cart_icon icon-button" aria-label={`Carrinho com ${totalQuantity} produtos`} onClick={navigateToCart}>
-                <i className="ri-shopping-bag-line"></i>
-                <span className="badge">{totalQuantity}</span>
-              </button>
-
-              <div className="profile">
-                <motion.img
-                  whileTap={{ scale: 1.2 }}
-                  src={currentUser?.photoURL || userIcon}
-                  alt={currentUser?.displayName ? `Perfil de ${currentUser.displayName}` : "Perfil do usuário"}
-                  onError={(event) => {
-                    if (event.currentTarget.getAttribute("src") !== userIcon) {
-                      event.currentTarget.src = userIcon
-                    }
-                  }}
-                  onClick={toggleProfileActions}
-                />
-
-                <div className="profile_actions" ref={profileActionRef} onClick={toggleProfileActions}>
-                  {currentUser ? (<span className="d-flex align-items-center justify-content-center"
-                    onClick={logout}>Sair</span>) :
-                    (<div className="signin_signup">
-                      <Link to="/login">Entrar</Link>
-                      <Link to="/signup">Registrar</Link>
-                    </div>)
-                  }
-                </div>
-              </div>
-              <div className="mobile_menu">
-                <button type="button" className="icon-button" aria-label="Abrir menu" onClick={menuToggle}>
-                  <i className="ri-menu-line"></i>
-                </button>
-              </div>
-            </div>
+  return <header className="header">
+    <Container>
+      <div className="header-brand-row">
+        <button type="button" className="icon-button mobile-menu-button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="category-navigation" onClick={() => setMenuOpen(!menuOpen)}><i className={menuOpen ? "ri-close-line" : "ri-menu-line"} aria-hidden="true" /></button>
+        <Link to="/home" className="logo" aria-label="Agropecuária Centenário — início"><img src="/agro/logo-agro-centenario.png" alt="Agro Centenário" /></Link>
+        <div className="nav_icons">
+          <div className="profile" ref={profileRef}>
+            <button type="button" className="icon-button profile-trigger" aria-label="Minha conta" aria-expanded={profileOpen} aria-controls="profile-actions" onClick={() => setProfileOpen(!profileOpen)}>
+              {currentUser ? <img src={currentUser.photoURL || userIcon} alt="" onError={event => { if (event.currentTarget.getAttribute("src") !== userIcon) event.currentTarget.src = userIcon; }} /> : <i className="ri-user-line" aria-hidden="true" />}
+            </button>
+            {profileOpen && <div id="profile-actions" className="profile_actions">
+              {currentUser ? <>{currentUser.displayName && <span className="profile-name">Olá, {currentUser.displayName.split(" ")[0]}</span>}{isAdmin && <Link to="/admin">Administrar catálogo</Link>}<button type="button" onClick={logout}>Sair da conta</button></> : <><Link to="/login">Entrar</Link><Link to="/signup">Criar conta</Link></>}
+            </div>}
           </div>
-        </Row>
-      </Container>
-    </header>
-  )
+          <Link to="/cart" className="cart_icon icon-button" aria-label={`Carrinho com ${totalQuantity} produtos`}><i className="ri-shopping-bag-line" aria-hidden="true" />{totalQuantity > 0 && <span className="badge">{totalQuantity}</span>}</Link>
+        </div>
+      </div>
+      <div className="header-bottom">
+        <nav id="category-navigation" className={`navigation${menuOpen ? " is-open" : ""}`} aria-label="Categorias de produtos">
+          <ul className="menu">{links.map(item => {
+            const active = item.category ? location.pathname === "/products" && activeCategory === item.category : location.pathname === item.path;
+            return <li key={item.label}><Link className={active ? "nav_active" : ""} aria-current={active ? "page" : undefined} to={item.path || `/products?categoria=${item.category}`}>{item.label}</Link></li>;
+          })}</ul>
+        </nav>
+        <form className="header-search" role="search" onSubmit={submitSearch}>
+          <label className="visually-hidden" htmlFor="header-search">Buscar no catálogo</label>
+          <input id="header-search" type="search" placeholder="O que você procura?" value={search} onChange={event => setSearch(event.target.value)} />
+          <button type="submit" aria-label="Buscar produtos"><i className="ri-search-line" aria-hidden="true" /></button>
+        </form>
+      </div>
+    </Container>
+  </header>;
 }
-
-export default Header

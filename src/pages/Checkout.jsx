@@ -57,7 +57,7 @@ const Checkout = () => {
 
             <Col lg="4">
               <div className="checkout_cart">
-                <h3>Resumo do Pedido</h3><p className="text-white mb-3">Catálogo demonstrativo. Pedidos, frete e pagamento devem ser combinados com a loja pelo telefone 3626-2468.</p>
+                <h3>Resumo do Pedido</h3><p className="text-white mb-3">Catálogo demonstrativo. Pedidos, frete e pagamento devem ser combinados com a loja pelo telefone 3626-2769.</p>
                 <h6>Produtos: <span>{totalQty} itens</span></h6>
                 <h6>Subtotal: <span>{totalAmount.toLocaleString('pt-BR', {style:'currency',currency:'BRL'})}</span></h6>
                 <h6>
