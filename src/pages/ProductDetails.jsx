@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Container, Row, Col } from "reactstrap";
 import { Link, useParams } from "react-router-dom";
 import { categoryLabel } from "../assets/data/products";
+import { productImage } from "../assets/data/productImages";
 import useCatalog from "../custom-hooks/useCatalog";
 import Helmet from "../components/Helmet/Helmet";
 import CommonSection from "../components/UI/CommonSection";
@@ -29,7 +30,8 @@ const ProductDetails = () => {
   if (error && !isDemo) return <Container className="py-5"><p role="alert">{error}</p></Container>;
   if (!product) return <Helmet title="Produto não encontrado"><CommonSection title="Produto não encontrado" /><Container className="py-5"><Link to="/products">Voltar ao catálogo</Link></Container></Helmet>;
 
-  const { imgUrl, productName, price, avgRating, reviews, description, shortDesc, category } = product;
+  const { imgUrl: originalImage, productName, price, avgRating, reviews, description, shortDesc, category } = product;
+  const imgUrl = productImage(originalImage);
 
   const relatedProducts = products.filter((item) => item.category === category)
 

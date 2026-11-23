@@ -1,28 +1,16 @@
-.hero_content {
-  margin-top: 70px;
-}
-
-.hero_content span {
-  font-size: 1.1rem;
-}
-
-.hero_subtitle {
-  margin-right: 150px;
-}
-
-.hero_img {
-  margin: auto;
-  width: 25rem;
-  height: 25rem;
-}
-
-@media only screen and (max-width: 576px) {
-  .hero_content {
-    margin: auto;
-  }
-
-  .hero_img {
-    width: 20rem;
-    height: 20rem;
-  }
-}
+.store-front { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.store-contact h2 { font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
+.store-address { display: flex; align-items: flex-start; gap: 14px; color: #244d35; font-style: normal; font-size: .95rem; line-height: 1.8; margin: 24px 0; }
+.store-address i { font-size: 1.5rem; }
+.store-hours { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 24px; font-size: .9rem; color: #244d35; }
+.store-hours > i { font-size: 1.5rem; }
+.store-hours p { font-size: .9rem; line-height: 1.7; }
+.store-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.store-actions .buy_btn { margin-top: 0; }
+.store-call { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; font-size: .9rem; padding: 12px 0; }
+.store-map-section { margin-top: 64px; }
+.store-map-heading { margin-bottom: 24px; }
+.store-map-heading h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: 12px; }
+.store-map { display: block; width: 100%; height: 420px; border: 1px solid #dce5cc; border-radius: 12px; background: #edf0e3; }
+.store-map-link { margin-top: 18px; padding: 6px 0; }
+@media (max-width: 575px) { .store-map { height: 320px; } .store-map-section { margin-top: 40px; } .store-address { font-size: .85rem; } }

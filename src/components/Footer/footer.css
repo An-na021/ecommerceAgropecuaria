@@ -1,38 +1,52 @@
 .footer { padding: 68px 0 38px; background: #193b29; color: #f8f9f3; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 54px; align-items: start; }
 .footer-logo { display: inline-flex; max-width: 100%; align-items: center; }
-.footer-logo img { display: block; width: 360px; max-width: 100%; height: auto; filter: brightness(0) invert(1); }
+.footer-logo .brand-mark { color: #fff; font-size: clamp(1.15rem, 1.8vw, 1.7rem); margin: 18px 0; }
 .footer-tagline { color: #f3f5ed; font-size: .9rem; line-height: 1.7; margin-top: 4px; max-width: 430px; }
 .footer-social { display: flex; gap: 12px; margin: 16px 0 20px; }
 .footer-social a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #193b29; font-size: 1.45rem; transition: background .2s; }
 .footer-social a:hover { background: #dfe8d1; color: #193b29; }
-.footer-contact { position: relative; padding-top: 25px; margin-top: 26px; }
-.footer-contact::before { content: ''; display: block; position: absolute; top: 0; left: 0; width: 120px; height: 1px; background: #8fa68e; }
+.footer-contact-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 36px; align-items: start; margin-top: 28px; padding-top: 24px; border-top: 1px solid #8fa68e55; }
+.footer-hours { display: flex; gap: 12px; align-items: flex-start; padding-top: 3px; }
+.footer-hours > i { color: #fff; font-size: 1.3rem; line-height: 1.4; }
+.footer-hours h3 { color: #f8f9f3; font-size: .85rem; font-weight: 500; margin: 0 0 7px; line-height: 1.5; }
+.footer-hours p { color: #c2cfbc; font-size: .82rem; line-height: 1.7; }
+.footer-location { justify-self: end; }
 .footer-phone { display: inline-flex; align-items: center; gap: 16px; color: #fff; font-weight: 600; font-size: clamp(1rem, 1.55vw, 1.45rem); }
 .footer-phone i { font-size: 1.8rem; }
 .footer-contact p { margin-left: 45px; color: #c2cfbc; font-size: .85rem; }
+.footer-address { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 4px; color: #c2cfbc; font-size: .82rem; line-height: 1.7; font-style: normal; }
+.footer-address > i { color: #fff; font-size: 1.2rem; }
+.footer-directions { margin: 12px 0 0 33px; }
+.footer .maps-link-button { padding: 9px 13px; background: #fff; color: #193b29; border-color: #fff; }
+.footer .maps-link-button:hover { background: #edf0e3; color: #193b29; border-color: #edf0e3; }
+.footer .maps-link-button:focus-visible { outline: 2px solid #e6eddc; outline-offset: 3px; }
 .footer h2 { color: #fff; font-size: 1.05rem; font-weight: 600; text-transform: uppercase; line-height: 1.4; margin: 14px 0 24px; }
 .footer-links { display: grid; gap: 12px; padding: 0; margin: 0; color: #c2cfbc; font-size: .92rem; line-height: 1.5; }
 .footer-links a { display: inline-block; padding: 2px 0; }
 .footer a:hover { color: #fff; }
 .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-institutional { border-left: 1px solid #8fa68e66; padding-left: 42px; min-height: 225px; }
-.footer-copyright { border-top: 1px solid #8fa68e99; padding-top: 24px; margin-top: 48px; color: #e2e8dc; font-size: .75rem; text-align: left; line-height: 1.7; }
+.footer-copyright { border-top: 1px solid #8fa68e99; padding-top: 24px; margin-top: 28px; color: #e2e8dc; font-size: .75rem; text-align: left; line-height: 1.7; }
 @media (max-width: 991px) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
   .footer-brand { grid-column: 1 / -1; }
-  .footer-logo img { width: 320px; }
+  .footer-logo .brand-mark { font-size: 1.6rem; }
   .footer-institutional { padding-left: 32px; min-height: 220px; }
   .footer-phone { font-size: 1.3rem; }
+  .footer-contact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .footer-location { grid-column: 1 / -1; }
 }
 @media (max-width: 575px) {
   .footer { padding: 38px 0 26px; }
   .footer-grid { gap: 30px 20px; }
-  .footer-logo img { width: 285px; }
+  .footer-logo .brand-mark { font-size: clamp(1.1rem, 5vw, 1.5rem); }
   .footer h2 { font-size: .83rem; margin-top: 0; margin-bottom: 18px; }
   .footer-links { font-size: .8rem; gap: 10px; }
   .footer-institutional { padding-left: 18px; }
   .footer-tagline { font-size: .83rem; }
+  .footer-contact-row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .footer-location { justify-self: start; }
   .footer-copyright { margin-top: 32px; padding-top: 20px; font-size: .68rem; }
 }
 @media (prefers-reduced-motion: reduce) { .footer-social a { transition: none; } }

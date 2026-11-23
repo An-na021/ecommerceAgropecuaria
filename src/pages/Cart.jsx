@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { cartActions } from "../redux/slices/cartSlice";
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
+import { productImage } from "../assets/data/productImages";
 
 const Cart = () => {
   const cartItems = useSelector((state) => state.cart.cartItems)
@@ -82,7 +83,7 @@ const Tr = ({ item }) => {
 
   return (
     <tr>
-      <td><img src={item.imgUrl} alt="" /></td>
+      <td><img src={productImage(item.imgUrl)} alt="" /></td>
       <td>{item.productName}</td>
       <td>{item.price.toLocaleString('pt-BR', {style:'currency',currency:'BRL'})}</td>
       <td>{item.quantity}</td>

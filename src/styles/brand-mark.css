@@ -1,0 +1,2 @@
+.brand-mark { display: inline-flex; align-items: center; gap: .18em; font-family: "Montserrat", sans-serif; font-size: 1.65rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: inherit; white-space: nowrap; }
+.brand-mark-symbol { display: block; width: 1.6em; height: 1.43em; flex-shrink: 0; }

@@ -86,3 +86,7 @@ p { line-height: 1.8; }
 .catalog-note { font-size: .75rem; margin-top: 26px; color: #6b7164; }
 .contact-logo { max-width: 470px; display: block; margin: auto; }
 .buy_btn:disabled, .add-cart:disabled { opacity: .5; cursor: not-allowed; }
+.maps-link-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; max-width: 100%; border: 1px solid #244d35; border-radius: 6px; background: #244d35; color: #fff; font-size: .82rem; font-weight: 500; line-height: 1.4; text-decoration: none; }
+.maps-link-button > i { font-size: 1.1rem; line-height: 1; flex-shrink: 0; }
+.maps-link-button:hover { background: #356344; color: #fff; border-color: #356344; }
+.maps-link-button:focus-visible { outline: 2px solid #244d35; outline-offset: 3px; }
